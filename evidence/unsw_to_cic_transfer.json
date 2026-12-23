@@ -1,0 +1,161 @@
+{
+  "status": "exploratory cross-dataset shift test; not representative or production-ready",
+  "features": [
+    "duration_seconds",
+    "forward_packets",
+    "backward_packets"
+  ],
+  "unsw_sha256": "a7c1ea2b3f77d40bedc9c421bf95a369999d4e517a20a4dfa51c926fed509214",
+  "cic_sample_sha256": "2d76409b1a416b8f5a1af9428c02a7664376ffdb09309b557623a7c709e30384",
+  "training_audit": {
+    "raw_rows": 30000,
+    "invalid_rows_removed": 0,
+    "conflicting_rows_removed": 6024,
+    "duplicate_rows_removed": 2186,
+    "retained_rows": 21790,
+    "split_method": "deterministic exact-feature hash; no chronology/site/session metadata in sample",
+    "partitions": {
+      "train": {
+        "rows": 13168,
+        "benign": 7268,
+        "anomaly": 5900
+      },
+      "validation": {
+        "rows": 4220,
+        "benign": 2324,
+        "anomaly": 1896
+      },
+      "test": {
+        "rows": 4402,
+        "benign": 2444,
+        "anomaly": 1958
+      }
+    }
+  },
+  "external_audit": {
+    "rows": 10000,
+    "benign": 9873,
+    "bot": 127,
+    "duplicate_feature_rows": 2643,
+    "ambiguous_feature_rows": 165,
+    "no_dedup_external": true
+  },
+  "models": {
+    "median_mad": {
+      "threshold_from_unsw_validation": 3.0320712353019696,
+      "unsw_internal_test": {
+        "average_precision": 0.4988632034729912,
+        "roc_auc": 0.5068005446621272,
+        "precision": 0.6111111111111112,
+        "recall": 0.09550561797752809,
+        "f1": 0.16519434628975266,
+        "false_positive_rate": 0.04869067103109656,
+        "tn": 2325,
+        "fp": 119,
+        "fn": 1771,
+        "tp": 187
+      },
+      "cic_external_cohort": {
+        "average_precision": 0.011222091080031266,
+        "roc_auc": 0.24061566141971544,
+        "precision": 0.0004578754578754579,
+        "recall": 0.007874015748031496,
+        "f1": 0.0008654262224145391,
+        "false_positive_rate": 0.2211080725210169,
+        "tn": 7690,
+        "fp": 2183,
+        "fn": 126,
+        "tp": 1
+      }
+    },
+    "isolation_forest": {
+      "threshold_from_unsw_validation": 0.634549158680022,
+      "unsw_internal_test": {
+        "average_precision": 0.4550876786844026,
+        "roc_auc": 0.4590304955622909,
+        "precision": 0.41037735849056606,
+        "recall": 0.04443309499489275,
+        "f1": 0.08018433179723503,
+        "false_positive_rate": 0.051145662847790506,
+        "tn": 2319,
+        "fp": 125,
+        "fn": 1871,
+        "tp": 87
+      },
+      "cic_external_cohort": {
+        "average_precision": 0.00924440757508889,
+        "roc_auc": 0.24629607032940393,
+        "precision": 0.0003878975950349108,
+        "recall": 0.007874015748031496,
+        "f1": 0.0007393715341959334,
+        "false_positive_rate": 0.2610148890914616,
+        "tn": 7296,
+        "fp": 2577,
+        "fn": 126,
+        "tp": 1
+      }
+    },
+    "logistic_regression": {
+      "threshold_from_unsw_validation": 0.6606878717650947,
+      "unsw_internal_test": {
+        "average_precision": 0.5944771901283987,
+        "roc_auc": 0.7160271595485557,
+        "precision": 0.6227544910179641,
+        "recall": 0.1062308478038815,
+        "f1": 0.18150087260034903,
+        "false_positive_rate": 0.05155482815057283,
+        "tn": 2318,
+        "fp": 126,
+        "fn": 1750,
+        "tp": 208
+      },
+      "cic_external_cohort": {
+        "average_precision": 0.009907630451496667,
+        "roc_auc": 0.39129184740695017,
+        "precision": 0.014586014586014585,
+        "recall": 0.2677165354330709,
+        "f1": 0.027664768104149716,
+        "false_positive_rate": 0.23265471487896283,
+        "tn": 7576,
+        "fp": 2297,
+        "fn": 93,
+        "tp": 34
+      }
+    },
+    "random_forest": {
+      "threshold_from_unsw_validation": 0.7027885062475161,
+      "unsw_internal_test": {
+        "average_precision": 0.9021195103052145,
+        "roc_auc": 0.9266983912573202,
+        "precision": 0.9005751848808545,
+        "recall": 0.5597548518896833,
+        "f1": 0.6903937007874016,
+        "false_positive_rate": 0.049509001636661214,
+        "tn": 2323,
+        "fp": 121,
+        "fn": 862,
+        "tp": 1096
+      },
+      "cic_external_cohort": {
+        "average_precision": 0.009034465647874792,
+        "roc_auc": 0.2840870392568295,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.2613187481008812,
+        "tn": 7293,
+        "fp": 2580,
+        "fn": 127,
+        "tp": 0
+      }
+    }
+  },
+  "limitations": [
+    "UNSW balanced secondary subset; CIC original mirror, sampled 10 blocks from one Friday-morning file",
+    "only one external positive category and published CICIDS2017 quality issues",
+    "flow termination/direction/packet counting conventions may differ; no byte-feature equivalence assumed",
+    "three-feature dedup changes the source model relative to five-feature benchmark; compare within this experiment",
+    "external rows preserved including duplicates; only aggregate metrics reported; no external tuning",
+    "not the same runtime window model; no model export or deployment"
+  ]
+}

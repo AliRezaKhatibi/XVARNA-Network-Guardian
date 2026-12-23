@@ -1,0 +1,23 @@
+# Example only. Review, adapt and test in an authorized isolated Linux lab.
+[Unit]
+Description=XVARNA Network Guardian (observe-only local file collector)
+After=local-fs.target
+[Service]
+Type=simple
+User=xng
+Group=xng
+WorkingDirectory=/opt/xng
+ExecStart=/usr/bin/python3 -m guardian.service --config /etc/xng/collector.json --db /var/lib/xng/guardian.sqlite --html /var/lib/xng/dashboard.html
+StateDirectory=xng
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+[Install]
+WantedBy=multi-user.target

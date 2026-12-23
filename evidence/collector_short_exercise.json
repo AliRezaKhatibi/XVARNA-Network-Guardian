@@ -1,0 +1,29 @@
+{
+  "status": "synthetic short-duration local collector exercise",
+  "seconds": 32.826378054999964,
+  "generated_valid": 135000,
+  "accepted": 135000,
+  "expected_rejected": 15,
+  "actual_rejected": 15,
+  "expected_skipped": 15,
+  "actual_skipped": 15,
+  "retained": 10000,
+  "retention_removed": 125000,
+  "reopens": 6,
+  "rotations": 1,
+  "expected_rotation": 1,
+  "read_errors": 0,
+  "remaining_file_lag_bytes": 0,
+  "average_events_per_second_including_sleep": 4112.5463118047965,
+  "batch_poll_p95_ms": 13.153503000012279,
+  "batch_poll_max_ms": 19.29099500000575,
+  "process_cpu_percent_of_one_core": 8.510969831392819,
+  "peak_rss_kib_linux": 16568,
+  "limitations": [
+    "fictional file records; writer and collector measured together in same process",
+    "no actual sensor, packet capture, forced kill, or kernel load",
+    "only 1 controlled rotation after drain; no proof of losslessness when logs rotate under backlog",
+    "not 24h qualification"
+  ],
+  "accounting_pass": true
+}

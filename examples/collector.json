@@ -1,0 +1,10 @@
+{
+  "max_events": 1000,
+  "batch_chunks": 200,
+  "interval_seconds": 2,
+  "sources": [
+    {"id":"zeek-lab","site":"lab-a","kind":"zeek","path":"examples/zeek.jsonl"},
+    {"id":"warden-lab","site":"lab-a","kind":"warden-v1","path":"examples/native_warden.jsonl"},
+    {"id":"eve-lab","site":"lab-a","kind":"suricata-flow","path":"examples/suricata.jsonl"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "status": "synthetic process recovery exercise",
+  "records": 6000,
+  "checkpoint_count_observed_before_sigkill": 250,
+  "accepted_after_restart": 6000,
+  "retained": 6000,
+  "remaining_lag_bytes": 0,
+  "graceful_stop_exit_code": 0,
+  "forced_stop_exit_code": -9,
+  "html_generated": true,
+  "accounting_pass": true,
+  "boundary": "one controlled process interruption; not proof of arbitrary crash/power-loss safety or upstream sensor delivery"
+}

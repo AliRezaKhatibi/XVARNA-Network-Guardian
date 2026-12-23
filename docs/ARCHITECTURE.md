@@ -24,3 +24,7 @@ Offline aggregation holds distinct windows in memory and requires a bounded inpu
 ## Privacy and safety
 
 No shell/tool calls from input records, no arbitrary execution, no capture, no active probing, no enforcement. Real-time collector and deployment are separate future gates. Maintain a human review step, least-privilege service identities, explicit loss metrics, and local secret handling before any live pilot.
+
+## R1 extension — local continuous file monitoring
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for four supported adapter inputs, exact local file poller, bounded SQLite retention/cursor, generated bilingual HTML and an optional single-source provisional scoring snapshot. These are local services and offline review tools, not distributed authenticated ingestion. Suricata byte semantics are deliberately not mixed with Zeek's. Case hints describe same-site/minute co-occurrence only. Research flow-level classifiers are evaluated separately from the deployed-style robust minute-window baseline.

@@ -22,3 +22,17 @@ Suggested planning estimate for a small experienced team: R1–R3 4–8 weeks, R
 - No unreported loss; report the actual end-to-end loss rate and p95/p99 processing latency against agreed budgets; never infer zero loss solely from a kernel counter.
 - Failed or skipped checks remain distinct; freeze model and thresholds before locked test.
 - No high-severity automatic enforcement in this research release.
+
+## R1 update, 2026-12-23
+
+| Workstream | Latest state |
+|---|---|
+| R0 / initial prototype | Local tests passed |
+| R1 | Documented native Warden fixture, Zeek and Suricata adapters implemented; real sensor/export validation open |
+| R2 | Two published academic cohorts retrieved locally, manifests and split audit; native label joining builder fixture-tested; actual native captures open |
+| R3 | E01 comparison executed, E02 transfer **failed**; no production model selected |
+| R4–R5 | Local file monitor, SQLite, provisional evidence review, bilingual static HTML implemented; authenticated fleet ingest and full interactive SOC open |
+| R6 | Short synthetic stress + one controlled process recovery exercised; actual 24-hour/168-hour qualification open |
+| R7 | Not started |
+
+Next engineering gate: isolated Warden observe-only VM and independently authorized synchronized Zeek/Warden capture. Pair labels with verified events, measure source loss, align flow feature units and repeat external evaluation before bringing classification into a live application.

@@ -1,0 +1,23 @@
+{
+  "planned_seconds": 3,
+  "elapsed_seconds": 3.0012905950000004,
+  "samples": 3,
+  "passed_local_gates": true,
+  "failure": null,
+  "gates": {
+    "cpu_mean_percent_one_core": 100.0,
+    "max_rss_mib": 256.0,
+    "max_lag_bytes": 0,
+    "max_poll_age_seconds": 5.0
+  },
+  "measured": {
+    "cpu_mean_percent_one_core": 0.0,
+    "peak_rss_mib": 14.875,
+    "max_lag_bytes": 0,
+    "max_poll_age_seconds": 1.5889761447906494,
+    "accepted_delta": 0,
+    "read_errors_delta": 0,
+    "max_unavailable_sources": 0
+  },
+  "boundary": "Samples local collector PID and SQLite aggregate health only. Not Warden sensor CPU, not event loss or attack efficacy. No workload specification implied."
+}

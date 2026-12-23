@@ -1,0 +1,1 @@
+{"schema_version":"warden.host-finding.v1","source":"warden","event_time_unix_ms":1760000000123,"event_type":"endpoint:network_connect","severity":"medium","summary":"fictional private detail"}

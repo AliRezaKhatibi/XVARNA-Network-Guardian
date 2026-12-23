@@ -1,83 +1,98 @@
 <p align="center"><img src="docs/assets/guardian.svg" alt="XVARNA Network Guardian" width="100%"></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-research%20prototype-f4b860" alt="Research prototype">
-  <img src="https://img.shields.io/badge/deployment-on--premises-168777" alt="On premises">
+  <img src="https://img.shields.io/badge/version-0.2.0--dev-f4b860" alt="Development version">
+  <img src="https://img.shields.io/badge/architecture-observe%20first-168777" alt="Observe first">
+  <img src="https://img.shields.io/badge/local%20tests-25%20passed-168777" alt="25 local tests passed">
   <img src="https://img.shields.io/badge/python-3.10%2B-3776ab?logo=python&logoColor=white" alt="Python">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0-blue" alt="GPL-2.0"></a>
 </p>
 
 <h3 align="center">Observe continuously. Understand locally. Investigate with evidence.</h3>
 
-An open, **observe-first** research platform for autonomous, on-premises network and Linux endpoint security monitoring. XVARNA Network Guardian is an independent companion project to [SITorch/Warden](https://github.com/SITorch/Warden), not an official fork or endorsed distribution.
+An open, **observe-first** research platform for on-premises network and Linux endpoint security monitoring. XVARNA Network Guardian is an independent companion to [SITorch/Warden](https://github.com/SITorch/Warden), not an official fork or endorsed distribution.
 
-**The direction:** combine endpoint context with passive network telemetry, build local behavioral baselines, correlate observations and present evidence to operators without requiring cloud AI.
-
-[English](README.md) · [فارسی](README.fa.md) · [Architecture](docs/ARCHITECTURE.md) · [Datasets](docs/DATASETS.md) · [Roadmap](docs/ROADMAP.md) · [Security](SECURITY.md)
+[فارسی](README.fa.md) · [Local deployment](docs/DEPLOYMENT.md) · [Research](docs/RESEARCH.md) · [Native dataset](docs/LOCAL_DATASET.md) · [Roadmap](docs/ROADMAP.md) · [Security](SECURITY.md)
 
 > [!IMPORTANT]
-> Research prototype only. This initial version works on authorized, local JSONL files; it does not deploy sensors, inspect live network packets, automatically respond to events, or certify threats. It has not been validated on real customer data, nor qualified for 24/7 operations.
+> Development prototype, **not production-qualified**. Local file collector, documented Warden export adapter, Zeek/Suricata adapters, durable local state, site-local robust behavioral scoring and a Persian/English HTML summary are implemented. No live Warden kernel/bridge qualification, distributed telemetry, incident-response automation, or 24-hour soak yet. Experimental flow classifiers were evaluated separately and are **not deployed**.
 
-## Architecture vision
+## Architecture
 
 ```mermaid
 flowchart LR
-  A["Warden endpoint findings"] --> D["Local normalization"]
-  B["Zeek network flow logs"] --> D
-  C["Future: authorized syslog / EVE"] -.-> D
-  D --> F["Window features"]
-  F --> M["Local behavioral baseline"]
-  M --> R["Evidence + anomaly score"]
-  R -.-> S["Future: SOC case management"]
-  S -.-> H["Human review"]
-  D -.-> P["Future: encrypted buffering & retention"]
+  A["Warden endpoint findings"] --> D["Local explicit file adapters"]
+  B["Zeek connection JSON"] --> D
+  C["Suricata EVE flow JSON"] --> D
+  D --> Q["SQLite + atomic cursor"]
+  Q --> H["Health / Persian-English HTML"]
+  Q --> Z["Single Zeek source windows"]
+  Z --> M["Site-specific robust baseline"]
+  M --> H
+  Q --> I["Site-minute case hints"]
+  I --> R["Analyst review"]
+  Q -.-> L["Independent label dataset"]
+  L -.-> S["Future validated models"]
+  D -.-> P["Future authenticated ingest"]
 ```
 
-Solid arrows describe the offline prototype's path (Warden findings normalize separately; only flow windows are scored). Dashed arrows are planned. No command execution or blocking path is implemented.
+Solid arrows describe implemented local file processing and provisional review. The Warden adapter uses a documented record fixture; actual export interoperability remains untested. The dataset builder accepts independently reviewed labels. Dashed paths require further validation and development.
 
-## What's in this repository
+## Research results · not product accuracy
 
-| Component | Status |
-| --- | --- |
-| Warden findings adapter (minimal export envelope) | Prototype |
-| Zeek JSON connection log adapter | Prototype |
-| Per-site minute-window flow aggregation | Prototype |
-| Robust median/MAD baseline trained on benign feature rows | Prototype |
-| Offline anomaly detection + evaluation metrics | Prototype |
-| Deterministic synthetic demonstration and unit tests | Prototype |
-| Real-data training and external test sets | Planned |
-| Distributed local collector, storage and SOC console | Planned |
-| 24-hour/7-day qualification | Not run |
+The project prioritizes rigorous evidence over inflated benchmark claims. We retrieved two pinned secondary academic datasets (raw data and fitted weights **not** redistributed):
 
-## Try the offline prototype
+| Experiment | Records | Outcome |
+| --- | ---: | --- |
+| E01 · UNSW-NB15 academic subset | 30,000 raw / 23,249 retained | RF F1 84.86% on source-internal held-out tuples |
+| E02 · CICIDS2017 separate sample | 10,000 (127 positive) | Cross-source failure: reduced-feature RF F1 = 0%, FPR = 26.13% |
 
-Python 3.10+ and the standard library only. Run from the repository root:
+![Source-internal results](docs/assets/benchmark.svg)
+![External generalization failure](docs/assets/transfer.svg)
+
+The difficult transfer result motivates source-aligned features and native independently labeled data, not a production model claim. [Methods, references, confusion matrices and reproduction](docs/RESEARCH.md) · [Provenance and hashes](evidence/data_provenance.json).
+
+## Try the local monitoring prototype
+
+No runtime dependencies beyond Python 3.10+ and SQLite. From repository root:
 
 ```bash
 python -m unittest discover -s tests -v
 python -m guardian demo
+mkdir -p data/local
+python -m guardian.service --config examples/collector.json --db data/local/guardian.sqlite --html data/local/dashboard.html --once
 ```
 
-The demo generates fictional aggregate windows, fits a robust baseline only on benign training windows, and evaluates on separate fictional test windows. Its metrics check the decision pipeline, **not real detection accuracy**.
+Open the generated file locally. It shows the last poll, accepted/rejected/skipped records, rotations, lag bytes and minimized observations. Remove `--once` to poll explicitly configured local log files. Use the [deployment guide](docs/DEPLOYMENT.md) for private authorized lab operation. No network listener, active scanning or automatic blocking is implemented.
 
-Offline usage:
-```bash
-python -m guardian normalize zeek examples/zeek.jsonl --site lab-a > flows.jsonl
-python -m guardian windows flows.jsonl > windows.jsonl
-python -m guardian normalize warden examples/warden.jsonl --site lab-a
-python -m guardian train examples/benign_windows.jsonl model.json
-python -m guardian score model.json windows.jsonl
-```
+## Evidence snapshot
 
-Use only data you are authorized to process. Input logs and trained models should stay local; do not commit organizational telemetry to GitHub. See [dataset protocol](docs/DATASETS.md) and [input contracts](docs/ARCHITECTURE.md).
+| Local validation | Result |
+| --- | --- |
+| Unit tests with research dependencies | 25 passed |
+| Synthetic collector exercise | 135,000 accepted / 135,000 generated valid, 32.826 s |
+| Intentional malformed / skipped | 15 rejected / 15 skipped |
+| Throughput including batch interval | 4,112.55 events/s |
+| Batch poll p95 | 13.15 ms |
+| Controlled process kill/restart | 6,000 / 6,000 records retained |
+| Kernel / bridge live sensor / long soak | Not run |
 
-## Research priorities
+Synthetic file exercise includes the generator and collector in the measured process. No actual network performance, upstream delivery assurance, or zero-loss production claim. [Validation boundaries](docs/VALIDATION_R1.md).
 
-- Realistic chronological and site-disjoint evaluation, not random-row leaderboard scores.
-- Observe-only deployment with no cloud dependency; bounded local buffering and visible sensor health.
-- Explainable scores, operator-verified labels, false-alert budgets and drift monitoring.
-- Persian/English console, timezone-aware reporting and locally managed data retention.
-- Reproducible, measured reliability rather than claims of autonomous protection.
+## Component status
+
+| Component | State |
+| --- | --- |
+| Warden legacy / documented v1 export adapters | Fixture-tested |
+| Zeek JSON / Suricata EVE flow adapters | Fixture-tested |
+| Bounded local collector, SQLite transaction + cursor | Short synthetic tests |
+| Offline single-source windows and robust site-local score | Local tests |
+| Same-site minute co-occurrence case hints | Local tests; not causal attribution |
+| Persian/English local HTML summary | HTML generated; visual browser test pending |
+| Native dataset manifest, label join and site-disjoint split | Fixture-tested, no local data collected |
+| RF, MLP, logistic, Isolation Forest, robust model comparisons | Exploratory academic data; E02 failed |
+| Remote authenticated collection and SOC case management | Planned |
+| 24-hour / 7-day qualification | Not run |
 
 ## Upstream attribution
 

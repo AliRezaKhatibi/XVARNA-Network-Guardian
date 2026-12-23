@@ -3,7 +3,8 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from .core import normalize, windows, train, score, evaluate, read_rows
+from .core import windows, train, score, evaluate, read_rows
+from .adapters import adapt, SOURCES
 from .demo import demo
 
 def emit(item):
@@ -13,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
     pn = sub.add_parser("normalize")
-    pn.add_argument("source", choices=["zeek","warden"])
+    pn.add_argument("source", choices=SOURCES)
     pn.add_argument("input", type=Path)
     pn.add_argument("--site", required=True)
     pw = sub.add_parser("windows")
@@ -32,7 +33,9 @@ def main():
         with a.input.open(encoding="utf-8") as file:
             rows=read_rows(file)
             if a.cmd=="normalize":
-                for row in rows: emit(normalize(row,a.source,a.site))
+                for row in rows:
+                    item=adapt(row,a.source,a.site)
+                    if item is not None:emit(item)
             elif a.cmd=="windows":
                 for row in windows(rows): emit(row)
             elif a.cmd=="train":

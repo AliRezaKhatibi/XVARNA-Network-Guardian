@@ -10,3 +10,10 @@ __pycache__/
 /model.json
 /flows.jsonl
 /windows.jsonl
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+*.pcap.gz

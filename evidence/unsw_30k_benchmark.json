@@ -1,0 +1,205 @@
+{
+  "status": "exploratory research benchmark; not operational validation",
+  "source_sha256": "a7c1ea2b3f77d40bedc9c421bf95a369999d4e517a20a4dfa51c926fed509214",
+  "feature_names": [
+    "dur",
+    "spkts",
+    "dpkts",
+    "sbytes",
+    "dbytes"
+  ],
+  "seed": 42,
+  "target_validation_fpr": 0.05,
+  "audit": {
+    "raw_rows": 30000,
+    "invalid_rows_removed": 0,
+    "conflicting_rows_removed": 1203,
+    "duplicate_rows_removed": 5548,
+    "retained_rows": 23249,
+    "split_method": "deterministic exact-feature hash; no chronology/site/session metadata in sample",
+    "partitions": {
+      "train": {
+        "rows": 13863,
+        "benign": 7575,
+        "anomaly": 6288
+      },
+      "validation": {
+        "rows": 4705,
+        "benign": 2587,
+        "anomaly": 2118
+      },
+      "test": {
+        "rows": 4681,
+        "benign": 2566,
+        "anomaly": 2115
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0"
+  },
+  "models": {
+    "median_mad": {
+      "threshold": 3.825411058565574,
+      "training": "benign-only",
+      "validation": {
+        "average_precision": 0.5495512029516549,
+        "roc_auc": 0.579861700454039,
+        "precision": 0.6376404494382022,
+        "recall": 0.10717658168083097,
+        "f1": 0.18350848827809216,
+        "false_positive_rate": 0.04986470815616544,
+        "tn": 2458,
+        "fp": 129,
+        "fn": 1891,
+        "tp": 227
+      },
+      "test": {
+        "average_precision": 0.5502838408129247,
+        "roc_auc": 0.5813024106841789,
+        "precision": 0.6109510086455331,
+        "recall": 0.10023640661938535,
+        "f1": 0.17221770917952883,
+        "false_positive_rate": 0.052611067809820736,
+        "tn": 2431,
+        "fp": 135,
+        "fn": 1903,
+        "tp": 212
+      },
+      "fit_seconds": 0.0,
+      "test_score_seconds": 0.000403
+    },
+    "isolation_forest": {
+      "threshold": 0.6132454584294698,
+      "training": "benign-only",
+      "validation": {
+        "average_precision": 0.5066138453526887,
+        "roc_auc": 0.5204513706762913,
+        "precision": 0.6126126126126126,
+        "recall": 0.09631728045325778,
+        "f1": 0.1664626682986536,
+        "false_positive_rate": 0.04986470815616544,
+        "tn": 2458,
+        "fp": 129,
+        "fn": 1914,
+        "tp": 204
+      },
+      "test": {
+        "average_precision": 0.5111591995618671,
+        "roc_auc": 0.5318480990733524,
+        "precision": 0.5657492354740061,
+        "recall": 0.08747044917257683,
+        "f1": 0.15151515151515152,
+        "false_positive_rate": 0.05533904910366329,
+        "tn": 2424,
+        "fp": 142,
+        "fn": 1930,
+        "tp": 185
+      },
+      "fit_seconds": 0.204686,
+      "test_score_seconds": 0.046734
+    },
+    "logistic_regression": {
+      "threshold": 0.6602681044196332,
+      "training": "labeled supervised",
+      "validation": {
+        "average_precision": 0.6241480631283995,
+        "roc_auc": 0.7326357216459284,
+        "precision": 0.6921241050119332,
+        "recall": 0.1369216241737488,
+        "f1": 0.22861647615293654,
+        "false_positive_rate": 0.04986470815616544,
+        "tn": 2458,
+        "fp": 129,
+        "fn": 1828,
+        "tp": 290
+      },
+      "test": {
+        "average_precision": 0.624460325775842,
+        "roc_auc": 0.7309639235759864,
+        "precision": 0.6515513126491647,
+        "recall": 0.12907801418439716,
+        "f1": 0.2154696132596685,
+        "false_positive_rate": 0.05689789555728761,
+        "tn": 2420,
+        "fp": 146,
+        "fn": 1842,
+        "tp": 273
+      },
+      "fit_seconds": 0.044816,
+      "test_score_seconds": 0.000558
+    },
+    "random_forest": {
+      "threshold": 0.656670672278869,
+      "training": "labeled supervised",
+      "validation": {
+        "average_precision": 0.9530594129186043,
+        "roc_auc": 0.9616056238189569,
+        "precision": 0.92573402417962,
+        "recall": 0.7592067988668555,
+        "f1": 0.8342412451361868,
+        "false_positive_rate": 0.04986470815616544,
+        "tn": 2458,
+        "fp": 129,
+        "fn": 510,
+        "tp": 1608
+      },
+      "test": {
+        "average_precision": 0.9558632013086802,
+        "roc_auc": 0.964999290595881,
+        "precision": 0.9281302638966873,
+        "recall": 0.7815602836879433,
+        "f1": 0.8485626283367557,
+        "false_positive_rate": 0.04988308651597818,
+        "tn": 2438,
+        "fp": 128,
+        "fn": 462,
+        "tp": 1653
+      },
+      "fit_seconds": 0.930139,
+      "test_score_seconds": 0.060465
+    },
+    "mlp": {
+      "threshold": 0.6878412418014617,
+      "training": "labeled supervised",
+      "validation": {
+        "average_precision": 0.9146020654037047,
+        "roc_auc": 0.9337637559483332,
+        "precision": 0.9078571428571428,
+        "recall": 0.6000944287063267,
+        "f1": 0.7225696418419557,
+        "false_positive_rate": 0.04986470815616544,
+        "tn": 2458,
+        "fp": 129,
+        "fn": 847,
+        "tp": 1271
+      },
+      "test": {
+        "average_precision": 0.9196592126196377,
+        "roc_auc": 0.9368164154270521,
+        "precision": 0.9167259786476868,
+        "recall": 0.608983451536643,
+        "f1": 0.7318181818181818,
+        "false_positive_rate": 0.045596258768511304,
+        "tn": 2449,
+        "fp": 117,
+        "fn": 827,
+        "tp": 1288
+      },
+      "fit_seconds": 2.015533,
+      "test_score_seconds": 0.001496
+    }
+  },
+  "limitations": [
+    "single balanced secondary academic sample",
+    "no original time/site/session grouping; cannot rule out near-duplicate leakage or source bias",
+    "only exact feature duplicates removed; no unseen-source test",
+    "flow-level benchmark not the deployed window baseline",
+    "source dataset is laboratory traffic, not production network",
+    "threshold goal is on validation only; test FPR may exceed cap",
+    "no models exported or used for commercial deployment"
+  ]
+}

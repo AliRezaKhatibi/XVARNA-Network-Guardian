@@ -1,0 +1,30 @@
+test_config_binding (test_collector.CollectorTests.test_config_binding) ... ok
+test_dashboard_escape (test_collector.CollectorTests.test_dashboard_escape) ... ok
+test_missing_and_rotation (test_collector.CollectorTests.test_missing_and_rotation) ... ok
+test_native_warden (test_collector.CollectorTests.test_native_warden) ... ok
+test_oversized (test_collector.CollectorTests.test_oversized) ... ok
+test_partial_and_invalid (test_collector.CollectorTests.test_partial_and_invalid) ... ok
+test_restart_no_duplicate (test_collector.CollectorTests.test_restart_no_duplicate) ... ok
+test_retention_and_batch (test_collector.CollectorTests.test_retention_and_batch) ... ok
+test_suricata (test_collector.CollectorTests.test_suricata) ... ok
+test_symlink_refused (test_collector.CollectorTests.test_symlink_refused) ... ok
+test_aggregate (test_core.CoreTests.test_aggregate) ... ok
+test_demo (test_core.CoreTests.test_demo) ... ok
+test_evaluate (test_core.CoreTests.test_evaluate) ... ok
+test_invalid_data (test_core.CoreTests.test_invalid_data) ... ok
+test_model_reject (test_core.CoreTests.test_model_reject) ... ok
+test_no_training_leakage (test_core.CoreTests.test_no_training_leakage) ... ok
+test_normalize_minimizes (test_core.CoreTests.test_normalize_minimizes) ... ok
+test_scoring (test_core.CoreTests.test_scoring) ... ok
+test_warden (test_core.CoreTests.test_warden) ... ok
+test_assembly (test_dataset.DatasetTests.test_assembly) ... ok
+test_site_leakage (test_dataset.DatasetTests.test_site_leakage) ... ok
+test_conflicts_and_duplicates (test_research.ResearchTests.test_conflicts_and_duplicates) ... ok
+test_external_adapter (test_research.ResearchTests.test_external_adapter) ... ok
+test_threshold_ties (test_research.ResearchTests.test_threshold_ties) ... ok
+test_single_source_and_case (test_review.ReviewTests.test_single_source_and_case) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.782s
+
+OK

@@ -38,3 +38,7 @@ Prefer extracting common features from harmonized flow records with consistent c
 Measure precision, recall, F1, PR-AUC and false alerts per host/site per day, with confidence intervals and subgroup reporting. Operational metrics: event loss, latency p95/p99, throughput, queue depth, CPU/RSS/disk, recovery and sensor coverage. Accuracy alone is misleading on low-base-rate data. Set acceptance thresholds before testing and record failures. Keep a locked independent test set to measure transfer.
 
 The bundled examples are **fictional**, deliberately tiny, and not suitable for real training. Demo metrics are a software sanity check only.
+
+## R1 collected research evidence
+
+Two pinned secondary academic cohorts were acquired locally; see [provenance](../evidence/data_provenance.json), [experimental results](RESEARCH.md) and the [site-disjoint native dataset builder](LOCAL_DATASET.md). Neither cohort is production traffic or actual paired Warden/Zeek data. The secondary UNSW file was verified byte-for-byte against its Git blob; only fixed line ranges were retrieved from the CIC mirror. No raw dataset or model weights committed. The UNSW-to-CIC reduced-feature transfer experiment failed, so future native captures and genuinely comparable feature semantics are a hard release gate.
