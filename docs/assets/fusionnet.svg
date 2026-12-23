@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#9eaab9"/></marker><linearGradient id="bg"><stop stop-color="#10242c"/><stop offset="1" stop-color="#172b3b"/></linearGradient></defs>
+<rect width="1000" height="420" rx="18" fill="url(#bg)"/>
+<g fill="#eaf4f5" font-family="system-ui,sans-serif"><text x="32" y="45" font-size="26" font-weight="700">XNG-FusionNet</text><text x="32" y="69" font-size="13" fill="#b3c9ce">23 source-specific inputs • 48-wide branches • 10,705 parameters</text></g>
+<g stroke="#9eaab9" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M176 139H220"/><path d="M176 269H220"/><path d="M370 139L420 202"/><path d="M370 269L420 202"/><path d="M555 202H590"/><path d="M738 202H770"/><path d="M370 139V102H799V153"/><path d="M370 269V310H799V252"/><path d="M870 202H900"/></g>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#eaf4f5" font-size="15" font-weight="600">
+<rect x="32" y="110" width="144" height="58" rx="9" fill="#176354"/><text x="104" y="135">Volume &amp; rate</text><text x="104" y="155" font-size="12">10 features</text>
+<rect x="32" y="240" width="144" height="58" rx="9" fill="#245d85"/><text x="104" y="265">Behavior &amp; timing</text><text x="104" y="285" font-size="12">13 features</text>
+<rect x="220" y="110" width="150" height="58" rx="9" fill="#176354"/><text x="295" y="135">Dense + ReLU</text><text x="295" y="155" font-size="12">48 channels • v</text>
+<rect x="220" y="240" width="150" height="58" rx="9" fill="#245d85"/><text x="295" y="265">Dense + ReLU</text><text x="295" y="285" font-size="12">48 channels • b</text>
+<rect x="420" y="163" width="135" height="78" rx="9" fill="#8a693b"/><text x="487" y="189">Cross-gate</text><text x="487" y="210" font-size="12">sigmoid([v,b])</text><text x="487" y="226" font-size="12">g·v + (1−g)·b</text>
+<rect x="590" y="163" width="148" height="78" rx="9" fill="#37556e"/><text x="664" y="190">Residual block</text><text x="664" y="211" font-size="12">48 → 48 → 48</text><text x="664" y="227" font-size="12">+ identity</text>
+<rect x="770" y="153" width="100" height="99" rx="9" fill="#176354"/><text x="820" y="193">Concat</text><text x="820" y="214" font-size="12">[h,v,b]</text><text x="820" y="231" font-size="12">144</text>
+<rect x="900" y="163" width="78" height="78" rx="9" fill="#8a693b"/><text x="939" y="193" font-size="13">Sigmoid</text><text x="939" y="215" font-size="11">P(label=1)</text></g>
+<text x="32" y="375" fill="#b3c9ce" font-family="system-ui,sans-serif" font-size="13">Research-only • train-only preprocessing • validation early stopping • no deployment claim</text>
+</svg>

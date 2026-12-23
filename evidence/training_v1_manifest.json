@@ -1,0 +1,42 @@
+{
+  "note": "academic research artifacts; source-specific, not operational. Joblib is executable serialization: load only self-trained trusted files; hash is identity not authenticity",
+  "selected": "hist_gradient_boosting",
+  "files": {
+    "fusionnet_no_gate.npz": {
+      "sha256": "cc9258feb972a58697bcf2bd8f01be61bdcb3e43d16a6d4bc45d27e12e823f4f",
+      "bytes": 24823
+    },
+    "fusionnet.npz": {
+      "sha256": "6f73467475e940d2b8c12a4202946002d6b7d4c3690d1962723e53f018326137",
+      "bytes": 42602
+    },
+    "extra_trees.joblib": {
+      "sha256": "7c179510a8265644c50f13e7ae5e4075dec0fa0199d927de74a946ff30d2cc5c",
+      "bytes": 4407347
+    },
+    "mlp.joblib": {
+      "sha256": "d1f94ecf0db599da38bc90a6e49a67ecbdb8814143d31637df607b600200846a",
+      "bytes": 45640
+    },
+    "random_forest.joblib": {
+      "sha256": "db86c67da441f917b8311c3c04a48842e091b911b49cf8e5881fa8797854397e",
+      "bytes": 3461985
+    },
+    "hist_gradient_boosting.joblib": {
+      "sha256": "7c822d8f41efd531078c4457d9ce6125d77f4e14365b446aebcfa7981e648258",
+      "bytes": 215841
+    },
+    "rf5.joblib": {
+      "sha256": "ece77555c4ad31ecb1b639a76f1a33274a924c4244eb09788af3df29b65d1e90",
+      "bytes": 3605672
+    },
+    "preprocessor.json": {
+      "sha256": "bebc635f71d55959f60c6e8589776a8f917861a4141afe60a836daf47d48eeb2",
+      "bytes": 1615
+    },
+    "metrics.json": {
+      "sha256": "6fd6143c3437613b05ef777c7e7c43abf24ffa12ce90b82e3d6ad8e81581e55f",
+      "bytes": 46452
+    }
+  }
+}

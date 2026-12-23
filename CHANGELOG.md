@@ -1,5 +1,14 @@
 # Changelog
 
+## Research training v1 — 2026-12-23
+
+- Added pinned dataset acquisition and offline SHA-256 verification.
+- Trained five classical/neural baselines plus XNG-FusionNet and fixed-gate ablation; saved/reloaded all seven local model artifacts.
+- Added four executable notebooks, 23-feature pipeline, training evidence, model card, and architecture/results graphics.
+- 31 local unit tests passed; the selected model is exploratory and not integrated into runtime.
+- Public repository contains reproducible code and evidence; raw research data and weights are not publicly distributed.
+
+
 ## 0.2.0-dev — 2026-12-23 (development milestone, not a GitHub Release)
 
 - Added Warden documented v1 and Suricata EVE flow adapters.

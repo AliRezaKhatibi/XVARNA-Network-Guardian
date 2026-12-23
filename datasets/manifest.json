@@ -1,0 +1,34 @@
+{
+  "date_utc": "2026-12-23",
+  "scope": "Academic exploratory evaluation only; no raw dataset or model weights committed",
+  "sources": [
+    {
+      "id": "unsw_nyu_30k",
+      "official_url": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+      "mirror_url": "https://github.com/NYU-AI-IN-CYBER-SECURITY/Random-Forest-Assignment/blob/b961c8e40d9920c17a3a89dbcaaa275ce9176a59/UNSW_NB15_balanced_30k.csv",
+      "mirror_commit": "b961c8e40d9920c17a3a89dbcaaa275ce9176a59",
+      "original_git_blob_sha1": "ec6650b6d5a4a09ee7ea160f5d4db1a56d141cd8",
+      "retrieved_git_blob_sha1": "ec6650b6d5a4a09ee7ea160f5d4db1a56d141cd8",
+      "retrieved_sha256": "a7c1ea2b3f77d40bedc9c421bf95a369999d4e517a20a4dfa51c926fed509214",
+      "bytes": 6211415,
+      "records": 30000,
+      "columns": 45,
+      "label_counts": {"0": 15000, "1": 15000},
+      "provenance_boundary": "Complete secondary academic subset, exact mirror blob verified; not the original official partition, no original capture IDs/timestamps."
+    },
+    {
+      "id": "cic2017_friday_morning_sample",
+      "official_url": "https://www.unb.ca/cic/datasets/ids-2017.html",
+      "mirror_url": "https://github.com/zignago/RL4IPS/blob/40a8d0b0d4661ed4e3f3271d40265e825aa9ecbd/CICIDS2017/Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "mirror_commit": "40a8d0b0d4661ed4e3f3271d40265e825aa9ecbd",
+      "original_git_blob_sha1_reported": "fe09ab649e044d79685b26f8648809b3f59baac4",
+      "sample_sha256": "2d76409b1a416b8f5a1af9428c02a7664376ffdb09309b557623a7c709e30384",
+      "sample_bytes": 3057610,
+      "source_line_ranges_inclusive": [[1,1001],[20002,21001],[40002,41001],[60002,61001],[80002,81001],[100002,101001],[120002,121001],[140002,141001],[160002,161001],[180002,181001]],
+      "records": 10000,
+      "columns": 79,
+      "label_counts": {"BENIGN": 9873, "Bot": 127},
+      "provenance_boundary": "Pinned mirror source sampled in 10 fixed line blocks via GitHub contents; full source blob was NOT downloaded or independently verified. Not corrected CICIDS2017, not its complete Friday capture."
+    }
+  ]
+}

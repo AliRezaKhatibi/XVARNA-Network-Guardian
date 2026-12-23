@@ -1,0 +1,11 @@
+{
+  "scope": "local validation, academic research only",
+  "unit_tests": {"passed": 31, "failed": 0, "command": "python -m unittest discover -s tests -v"},
+  "notebooks": {
+    "method": "parse nbformat JSON, compile and execute every code cell sequentially in isolated namespaces in a headless Python process, matplotlib Agg backend; not Jupyter browser UI",
+    "passed": ["00_Data_Preparation.ipynb", "01_Benchmark_Models.ipynb", "02_XNG_FusionNet.ipynb", "03_External_Transfer.ipynb"]
+  },
+  "dataset": {"offline_sha256_checks": "both pinned CSVs passed", "online_downloader": "not tested in restricted build environment"},
+  "model_artifacts": {"models_trained_and_reloaded": 7, "numeric_npz_reload": "exact score match", "joblib_reload": "absolute tolerance 1e-12; no relative tolerance", "manifest_sha256": "all private checkpoint files checked"},
+  "production_qualification": "not run"
+}

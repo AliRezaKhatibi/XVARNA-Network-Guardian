@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/version-0.2.0--dev-f4b860" alt="Development version">
   <img src="https://img.shields.io/badge/architecture-observe%20first-168777" alt="Observe first">
-  <img src="https://img.shields.io/badge/local%20tests-25%20passed-168777" alt="25 local tests passed">
+  <img src="https://img.shields.io/badge/local%20tests-31%20passed-168777" alt="31 local tests passed">
   <img src="https://img.shields.io/badge/python-3.10%2B-3776ab?logo=python&logoColor=white" alt="Python">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0-blue" alt="GPL-2.0"></a>
 </p>
@@ -12,7 +12,7 @@
 
 An open, **observe-first** research platform for on-premises network and Linux endpoint security monitoring. XVARNA Network Guardian is an independent companion to [SITorch/Warden](https://github.com/SITorch/Warden), not an official fork or endorsed distribution.
 
-[فارسی](README.fa.md) · [Local deployment](docs/DEPLOYMENT.md) · [Research](docs/RESEARCH.md) · [Native dataset](docs/LOCAL_DATASET.md) · [Roadmap](docs/ROADMAP.md) · [Security](SECURITY.md)
+[فارسی](README.fa.md) · [Local deployment](docs/DEPLOYMENT.md) · [Research](docs/RESEARCH.md) · [Training lab](docs/TRAINING.md) · [Notebooks](notebooks/README.md) · [Native dataset](docs/LOCAL_DATASET.md) · [Roadmap](docs/ROADMAP.md) · [Security](SECURITY.md)
 
 > [!IMPORTANT]
 > Development prototype, **not production-qualified**. Local file collector, documented Warden export adapter, Zeek/Suricata adapters, durable local state, site-local robust behavioral scoring and a Persian/English HTML summary are implemented. No live Warden kernel/bridge qualification, distributed telemetry, incident-response automation, or 24-hour soak yet. Experimental flow classifiers were evaluated separately and are **not deployed**.
@@ -52,6 +52,28 @@ The project prioritizes rigorous evidence over inflated benchmark claims. We ret
 
 The difficult transfer result motivates source-aligned features and native independently labeled data, not a production model claim. [Methods, references, confusion matrices and reproduction](docs/RESEARCH.md) · [Provenance and hashes](evidence/data_provenance.json).
 
+## Training lab · seven trained candidates
+
+Train classical baselines and our experimental **XNG-FusionNet**, a dual-branch gated residual network. Seven model artifacts were actually trained, saved and reloaded on the pinned UNSW academic cohort. The selected candidate is Histogram Gradient Boosting, based only on validation recall at a 1% benign-FPR budget. Its held-out F1 is **76.22%**, AP **95.67%** and observed FPR **1.43%** (not a guaranteed cap). At a 5% validation budget, its held-out accuracy is 88.52%, F1 85.48% and FPR 5.67%. The gated network reaches 71.50% F1 at the stricter budget. No model is deployed.
+
+![XNG-FusionNet architecture](docs/assets/fusionnet.svg)
+![Measured model comparison](docs/assets/training_results.svg)
+
+| Research workflow | Open |
+|---|---|
+| Data acquisition, hash checks and split audit | [Notebook 00](notebooks/00_Data_Preparation.ipynb) |
+| Five model baselines | [Notebook 01](notebooks/01_Benchmark_Models.ipynb) |
+| Our architecture and fixed-gate ablation | [Notebook 02](notebooks/02_XNG_FusionNet.ipynb) |
+| External generalization stress test | [Notebook 03](notebooks/03_External_Transfer.ipynb) |
+
+```bash
+python -m pip install -r training/requirements.txt
+python -m training.fetch_data --dataset all
+python -m training.run --data data/UNSW_NB15_balanced_30k.csv --out models/my_run --epochs 70
+```
+
+[Training protocol](docs/TRAINING.md) · [Dataset manifest and acquisition](datasets/README.md) · [Model card](docs/MODEL_CARD.md) · [Measured results](evidence/training_v1_results.json) · [Artifact manifest](evidence/training_v1_manifest.json). Raw research datasets and fitted weights are not publicly redistributed. Data and artifact reproduction are separate from live monitoring; external transfer remains unresolved.
+
 ## Try the local monitoring prototype
 
 No runtime dependencies beyond Python 3.10+ and SQLite. From repository root:
@@ -69,7 +91,7 @@ Open the generated file locally. It shows the last poll, accepted/rejected/skipp
 
 | Local validation | Result |
 | --- | --- |
-| Unit tests with research dependencies | 25 passed |
+| Unit tests with research dependencies | 31 passed |
 | Synthetic collector exercise | 135,000 accepted / 135,000 generated valid, 32.826 s |
 | Intentional malformed / skipped | 15 rejected / 15 skipped |
 | Throughput including batch interval | 4,112.55 events/s |
@@ -90,7 +112,7 @@ Synthetic file exercise includes the generator and collector in the measured pro
 | Same-site minute co-occurrence case hints | Local tests; not causal attribution |
 | Persian/English local HTML summary | HTML generated; visual browser test pending |
 | Native dataset manifest, label join and site-disjoint split | Fixture-tested, no local data collected |
-| RF, MLP, logistic, Isolation Forest, robust model comparisons | Exploratory academic data; E02 failed |
+| RF, MLP, logistic, Isolation Forest, robust model comparisons | Seven weights trained and reloaded; E02 failed |
 | Remote authenticated collection and SOC case management | Planned |
 | 24-hour / 7-day qualification | Not run |
 
