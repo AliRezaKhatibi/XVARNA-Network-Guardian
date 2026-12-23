@@ -1,0 +1,19 @@
+{
+  "dataset_id": "xng-lab-example",
+  "status": "template_not_collected",
+  "schema_version": 1,
+  "source_url": null,
+  "source_artifact_sha256": null,
+  "capture_start_utc": null,
+  "capture_end_utc": null,
+  "site_group": null,
+  "scenario_group": null,
+  "sensor_version": null,
+  "feature_version": "log1p_median_mad_v1",
+  "label_provenance": null,
+  "partition": null,
+  "privacy_review": null,
+  "missing_records": null,
+  "dropped_records": null,
+  "known_limitations": []
+}

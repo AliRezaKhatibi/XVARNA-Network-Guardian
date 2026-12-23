@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.pcap
+*.pcapng
+*.log
+/data/
+/models/
+/model.json
+/flows.jsonl
+/windows.jsonl

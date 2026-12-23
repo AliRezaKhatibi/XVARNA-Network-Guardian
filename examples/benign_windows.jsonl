@@ -1,0 +1,12 @@
+{"schema":1,"site":"lab-a","minute":1,"flows":5,"orig_bytes":4000,"resp_bytes":7000,"label":"benign"}
+{"schema":1,"site":"lab-a","minute":2,"flows":6,"orig_bytes":4050,"resp_bytes":7020,"label":"benign"}
+{"schema":1,"site":"lab-a","minute":3,"flows":7,"orig_bytes":4100,"resp_bytes":7040,"label":"benign"}
+{"schema":1,"site":"lab-a","minute":4,"flows":5,"orig_bytes":4150,"resp_bytes":7060,"label":"benign"}
+{"schema":1,"site":"lab-a","minute":5,"flows":6,"orig_bytes":4200,"resp_bytes":7080,"label":"benign"}
+{"schema":1,"site":"lab-a","minute":6,"flows":7,"orig_bytes":4250,"resp_bytes":7100,"label":"benign"}
+{"schema":1,"site":"lab-a","minute":7,"flows":5,"orig_bytes":4300,"resp_bytes":7120,"label":"benign"}
+{"schema":1,"site":"lab-a","minute":8,"flows":6,"orig_bytes":4350,"resp_bytes":7140,"label":"benign"}
+{"schema":1,"site":"lab-a","minute":9,"flows":7,"orig_bytes":4400,"resp_bytes":7160,"label":"benign"}
+{"schema":1,"site":"lab-a","minute":10,"flows":5,"orig_bytes":4450,"resp_bytes":7180,"label":"benign"}
+{"schema":1,"site":"lab-a","minute":11,"flows":6,"orig_bytes":4500,"resp_bytes":7200,"label":"benign"}
+{"schema":1,"site":"lab-a","minute":12,"flows":7,"orig_bytes":4550,"resp_bytes":7220,"label":"benign"}
